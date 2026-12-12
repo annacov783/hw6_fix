@@ -19,16 +19,16 @@ The pages share the same basic html layout (Basic.astro). In this shared layout 
 
 Layout affected pages with links:
 
-Homepage - 
-Resume - 
-Interview Response Library - 
+Homepage - https://warm-crostata-4b5b58.netlify.app/
+Resume - https://warm-crostata-4b5b58.netlify.app/resume/
+Interview Response Library - https://warm-crostata-4b5b58.netlify.app/interview_response_library/
 
-Index Page (/projects) - 
+Index Page (/projects) - https://warm-crostata-4b5b58.netlify.app/projects/
 
-Details Pages (three total (one per project)):
--
--
--
+Details Pages (three total (one per project)): 
+ https://warm-crostata-4b5b58.netlify.app/projects/remote-web-server/
+ https://warm-crostata-4b5b58.netlify.app/projects/web-project/
+ https://warm-crostata-4b5b58.netlify.app/projects/music-generation/
 
 Part 4 Questions
 
