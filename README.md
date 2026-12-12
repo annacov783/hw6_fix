@@ -46,7 +46,7 @@ At build time, the generator processes the files to generate the html hompaage, 
 
 Question 2:
 
- The user navigates to the selection menu and clicks it, creating an API request. An HTTP request is sent to the API. While the request is processing, the space below the button says "Loading projects...". Once the request has processed successfully, the projects are displayed below the menu, then the success message (at the end of the try block, after response was checked): "Project successfully loaded.". To successfully process the request and display the data, the program parses the JSON data received in the API response, then updates page content with the listed project(s). If the request fails (the catch block), an error message is displayed: "Unable to load projects. Please try again.". If JavaScript is disabled, then a message is displayed asking the user to turn it on, if they wish to use the filter component. The rest of the page remains usable - the index and detail pages are still clear and accessible. User selection is saved using localStorage, so when page loads, the same item is still selected (with the displayed data).
+ The user navigates to the selection menu and clicks it, creating an API request. An HTTP request is sent to the API. While the request is processing, the space below the button says "Loading projects...". Once the request has processed successfully, the projects are displayed below the menu, then the success message (at the end of the try block, after response was checked): "Project successfully loaded.". To successfully process the request and display the data, the program parses the JSON data received in the API response, then updates page content with the listed project(s). If the request fails (the catch block), an error message is displayed: "Unable to load projects. Please try again.". If JavaScript is disabled, then a message is displayed asking the user to turn it on, if they wish to use the filter component. The rest of the page remains usable - the index and detail pages are still clear and accessible. User selection is saved using localStorage, so when page loads, the same item is still selected (with the displayed data). 
 
 
  Question 3:
@@ -55,9 +55,18 @@ Progressive enhancement is a development approach where you begin with basic HTM
 
 Question 4:
 
-If the API is frequently unavailable, you could save the last successful request/response and display the last error message with the last successful request and a timestamp of when is was saved.
+If the API is frequently unavailable, you could save the last successful request/response. On error, display an error message and return the last successful response with a timestamp of when is was saved. With this approach, there is at least some type of data shared with the user, rather than constant failure. The technical approach would be to use try-catch blocks and localStorage to save and return the last successful response and time stamp. Potential tradeoff may be performance and execution time. This can be tested and evaluated using the RAIL metrics.
 
 Question 5:
+
+Code used for this question: Base.astro
+
+AI Response screenshots:
+
+![Screenshot #1](public/images/readme_ai_1.png)
+![Screenshot #2](public/images/readme_ai_2.png)
+
+The AI recommendation suggested the base layout for html files in general is good and maintainable, mentioning separate Footer and Nav components were a good decision. It is skeptical of the inline scripts in the head tag and at the end of body tag (adds theme.js). There are contradictions where it suggests to consolidate the JavaScript into the theme.js, then other later suggestions to keep the existing organization. To avoid flashing of the wrong theme, I placed the inline script in the head tag to obtain the dark theme setting (if the page reloaded with this theme saved). Otherwise, when theme has not been set (checkbox never set), the page uses the default light theme. The AI suggesstions to consolidate the JavaScript risks displaying the wrong theme at the wrong time. Therefore, current organization seems better for maintainability and defensive design (in terms of incorrect display). This can be tested by temporarily commenting out the code in the head tag, and testing implementation with theme JavaScript in one file. Also test using Dev tools to compare/evaluate metrics, load, and storage.
 
 
 
