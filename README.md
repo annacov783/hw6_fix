@@ -11,7 +11,9 @@ npm run build
 Preview:
 npm run preview
 
+Node version: v26.13.1
 
+Name of generated output folder: /dist
 
 Parts 1 and 2:
 
