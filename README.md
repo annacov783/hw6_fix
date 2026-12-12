@@ -1,0 +1,63 @@
+Build and Preview Instructions
+
+From the root of the project, run the commands:
+
+Install Dependencies:
+npm install
+
+Build Website:
+npm run build
+
+Preview:
+npm run preview
+
+
+
+Parts 1 and 2:
+
+The pages share the same basic html layout (Basic.astro). In this shared layout file, there are also shared navigation and footer components. The collection source is a JSON file that stores an entry for each project. The index is located in the /projects folder. In the projects folder page, each project title is a link connected to its details page.
+
+Layout affected pages with links:
+
+Homepage - 
+Resume - 
+Interview Response Library - 
+
+Index Page (/projects) - 
+
+Details Pages (three total (one per project)):
+-
+-
+-
+
+Part 4 Questions
+
+Question 1:
+
+The site is intended for recruiters who are looking for information related to my education in computer science. The vistor's goal would be to explore the information posted on the website and understand the types of projects I have implemented. 
+
+The visitor would likely navigate to the resume page, then the projects page. From there they could click through the project title links to view more information pertaining to each one, or interact with the menu search component to locate a project that utilized a particular technology. Next, they might visit interview response library.
+
+The web component was placed in the projects page it was created specifically to aid in accessbility for retrieving information (select a technology option to find where it was used). If the visitor is looking for my experience with a particular technology (this includes languages), they may select it in the drop down menu. The componenet will display the project associated with the requested technology. Rather than clicking through all projects to find where a certain language was used, they may request it.
+
+At build time, the generator processes the files to generate the html hompaage, resume page, interview response page, project index page, and the individual project detail pages. Astro utilized the shared layout to produce the html pages. The generator reads the collection sources and compiles the information to create the index and details pages. Additionally, Astro creates an api endpoint from the JSON collection source. The generator produces static files. The web componenet runs in the browser and when the page loads, it fetches project information from the generated JSON endpoint and stores the response. When a visitor selects a technology, the component detects the change through its observed attribute and filters the stored project data. It then displays the matching project titles and technologies without requiring a page reload.
+
+Question 2:
+
+ The user navigates to the selection menu and clicks it, creating an API request. An HTTP request is sent to the API. While the request is processing, the space below the button says "Loading projects...". Once the request has processed successfully, the projects are displayed below the menu, then the success message (at the end of the try block, after response was checked): "Project successfully loaded.". To successfully process the request and display the data, the program parses the JSON data received in the API response, then updates page content with the listed project(s). If the request fails (the catch block), an error message is displayed: "Unable to load projects. Please try again.". If JavaScript is disabled, then a message is displayed asking the user to turn it on, if they wish to use the filter component. The rest of the page remains usable - the index and detail pages are still clear and accessible. User selection is saved using localStorage, so when page loads, the same item is still selected (with the displayed data).
+
+
+ Question 3:
+
+Progressive enhancement is a development approach where you begin with basic HTML, then add CSS, then interactivity with JavaScript. This is best suited for website. Graceful degradation begins with interactivity, then CSS, then works towards implementing HTML. This is best suited for apps. The website illustrates progressive enhancement by still being accessible and clearly presenting content, reardless of whether or not JavaScript is disabled. When Javascript is disabled only certain interactive features become unavailable. 
+
+Question 4:
+
+If the API is frequently unavailable, you could save the last successful request/response and display the last error message with the last successful request and a timestamp of when is was saved.
+
+Question 5:
+
+
+
+
+

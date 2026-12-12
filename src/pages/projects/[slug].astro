@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import projects from "../../data/projects.json";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Base title={`${project.title} | Portfolio`}>
+
+  <h1>{project.title}</h1>
+
+  <p>{project.description}</p>
+
+  <h2>Technologies Used</h2>
+
+  <ul>
+    {project.technologies.map((technology) => (
+      <li>{technology}</li>
+    ))}
+  </ul>
+
+  <p>{project.content}</p>
+
+  <a href="/projects/"><b>Back to Projects</b></a>
+
+</Base>

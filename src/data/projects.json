@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "remote-web-server",
+    "title": "Remote Web Server and Analytics Application",
+    "description": "A website served from a remote server. Involved collecting client-side data for analyzation.",
+    "technologies": ["HTML", "PHP", "JavaScript"],
+    "content": "Created domains and subdomains served from an Apache Ubuntu remote server; server utilized an SQL database to store client-side data. Data from log files was correlated and stored in the database, with cookies transmitted from the script-to-header bridge. Client data was evaluated through visual representations and data exploration by utilizing JSON structure and REST APIs."
+  },
+  {
+    "slug": "web-project",
+    "title": "Web Development Project",
+    "description": "A website built using modern web technologies. Implemented progrssive enhancment approach.",
+    "technologies": ["HTML", "CSS", "JavaScript", "Astro"],
+    "content": "A project demonstrating web development skills - included web componenet and static site generation components."
+  },
+  {
+    "slug": "music-generation",
+    "title": "Symbolic Music Generation",
+    "description": "A program that is given a specific datasets (JS Bach Chorals and Folk Music) and generates symbolic chords.",
+    "technologies": ["Python"],
+    "content": "A project demonstrating the application of different machine learning models, such as Markov Chain Model, to excute symbolic chord generation (based on melody as input)."
+  }
+
+]

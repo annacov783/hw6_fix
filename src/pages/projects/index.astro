@@ -1,0 +1,116 @@
+---
+import Base from "../../layouts/Base.astro";
+import projects from "../../data/projects.json";
+---
+
+<Base title="Projects | Portfolio">
+
+    <h1>Projects</h1>
+
+
+    <section>
+
+        <h2>Find Projects by Technology</h2>
+
+        <p>Select a technology to find related projects.</p>
+
+        <label for="technology">Choose a technology:</label>
+
+        <select id="technology">
+
+            <option value="all">All technologies</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="PHP">PHP</option>
+            <option value="Astro">Astro</option>
+            <option value="Python">Python</option>
+
+        </select>
+
+       
+
+        <project-search technology="all"></project-search>
+
+        <noscript>
+            <p>
+                Project filtering requires JavaScript.
+                All projects are available in the list below.
+            </p>
+        </noscript>
+
+    </section>
+
+
+    <hr />
+
+
+    <h2>All Projects</h2>
+
+    {projects.map((project) => (
+        <article>
+            <h3>
+                <a id="projectTitle" href={`/projects/${project.slug}/`}>
+                {project.title}
+                </a>
+            </h3>
+
+            <p>{project.description}</p>
+        </article>
+    ))}
+
+
+
+    <script>
+        //get dropdown and component
+        const selector = document.querySelector("#technology");
+        const explorer = document.querySelector("project-search");
+
+
+        const storageKey = "portfolio-project-technology";
+
+        //restore saved preference
+        try {
+
+            const saved = localStorage.getItem(storageKey);
+
+            if (
+                saved &&
+                Array.from(selector.options).some(
+                    option => option.value === saved
+                )
+            ) {
+
+                selector.value = saved;
+                explorer.setAttribute("technology", saved);
+            }
+
+        } catch (error) {
+
+            console.log("Could not restore preference.");
+        }
+
+
+        //update component when dropdown changes
+        selector.addEventListener("change", () => {
+
+            const technology = selector.value;
+
+            explorer.setAttribute("technology", technology);
+
+            try {
+
+                localStorage.setItem(storageKey, technology);
+
+            } catch (error) {
+
+                console.log("Could not save preference.");
+            }
+
+        });
+
+
+    </script>
+
+</Base>
+

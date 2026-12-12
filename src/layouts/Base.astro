@@ -1,0 +1,58 @@
+---
+import Footer from "../components/Footer.astro";
+import Nav from "../components/Nav.astro";
+
+const { title = "My Portfolio" } = Astro.props;
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{title}</title>
+        <meta name="color-scheme" content="light dark">
+        <script is:inline src="/projectSearch.js" defer></script>
+        <script>
+            try {
+                const theme = localStorage.getItem('theme');
+                if(theme === 'light' || theme === 'dark') {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch {}
+        </script>
+
+        <link rel="stylesheet" href="/styles.css" />
+        <link rel="icon" type="image/jpeg" href="/images/favicon.jpeg" />
+
+    </head>
+    <body>
+        <noscript>
+            <p>Please enable JavaScript to use this form.</p>
+        </noscript>
+        <header>    
+            <hello-world></hello-world>
+            <a href="/">
+                <picture>
+                    <source media="(min-width: 60rem)" srcset="/images/favicon.jpeg">
+                    <img src="/images/logo_src2.png" alt="web logo2" width="50">
+                </picture>
+            </a>
+            <span>
+                
+                <b>Portfolio</b>
+                <br>
+                <small>
+                    <em>Bachelor's of Computer Science</em>
+                </small>
+            </span>
+               
+            <Nav />
+        </header>
+
+        <main>
+            <slot />
+        </main>
+        <Footer />
+        <script is:inline src="/theme.js"></script>
+    </body>
+</html>
